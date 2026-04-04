@@ -23,7 +23,7 @@
         <cucumber.version>7.34.3</cucumber.version>
         <allure.version>2.32.0</allure.version>
         <commons.io.version>2.16.1</commons.io.version>
-        <log4j2.version>2.25.3</log4j2.version>
+        <log4j2.version>2.25.4</log4j2.version>
 
         <!-- Maven plugin versions -->
         <enforcer.version>3.6.2</enforcer.version>
