@@ -6,6 +6,7 @@ import com.swaglabs.automation.config.RemoteMetadataResolver;
 import com.swaglabs.automation.driver.cloud.BrowserStackCapabilitiesBuilder;
 import com.swaglabs.automation.driver.cloud.SauceLabsCapabilitiesBuilder;
 import com.swaglabs.automation.enums.BrowserType;
+import com.swaglabs.automation.enums.ExecutionMode;
 import com.swaglabs.automation.exceptions.FrameworkException;
 import org.openqa.selenium.MutableCapabilities;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -153,15 +154,14 @@ public final class DriverOptionsFactory {
         RemoteConfig remoteConfig = executionConfig.getRemoteConfig();
         setCapabilityIfPresent(options, "browserVersion", remoteConfig.getBrowserVersion());
         setCapabilityIfPresent(options, "platformName", remoteConfig.getPlatformName());
+        options.setCapability("acceptInsecureCerts", remoteConfig.isAcceptInsecureCerts());
 
         Optional<String> remoteBuildName = RemoteMetadataResolver.resolveRemoteBuildName();
         Optional<String> remoteSessionName = RemoteMetadataResolver.resolveRemoteSessionName();
-        if (remoteSessionName.isPresent()) {
-            options.setCapability("se:name", remoteSessionName.get());
-            options.setCapability("name", remoteSessionName.get());
-        }
 
-        options.setCapability("acceptInsecureCerts", remoteConfig.isAcceptInsecureCerts());
+        if (executionConfig.getExecutionMode() != ExecutionMode.LOCAL && remoteSessionName.isPresent()) {
+            options.setCapability("se:name", remoteSessionName.get());
+        }
 
         if (remoteConfig.isBrowserStack()) {
             BrowserStackCapabilitiesBuilder.apply(options, remoteConfig, remoteBuildName, remoteSessionName);

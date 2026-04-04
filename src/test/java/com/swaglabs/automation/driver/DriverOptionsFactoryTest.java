@@ -27,8 +27,22 @@ public class DriverOptionsFactoryTest {
     }
 
     @Test
+    public void shouldNotApplyRemoteSessionNameCapabilitiesForLocalExecution() {
+        System.setProperty("browser", "chrome");
+        System.setProperty("execution.mode", "local");
+        System.setProperty("remote.session.name", "Local smoke run");
+        ConfigManager.reload();
+
+        MutableCapabilities capabilities = DriverOptionsFactory.getOptions(ExecutionConfig.current());
+
+        Assert.assertNull(capabilities.getCapability("name"));
+        Assert.assertNull(capabilities.getCapability("se:name"));
+    }
+
+    @Test
     public void shouldApplyBrowserStackCapabilitiesFromTypedConfig() {
         System.setProperty("browser", "chrome");
+        System.setProperty("execution.mode", "cloud");
         System.setProperty("remote.provider", "browserstack");
         System.setProperty("remote.os", "Windows");
         System.setProperty("remote.os.version", "11");
@@ -45,7 +59,7 @@ public class DriverOptionsFactoryTest {
 
         Assert.assertEquals(capabilities.getCapability("browserVersion"), "latest");
         Assert.assertEquals(String.valueOf(capabilities.getCapability("platformName")), "Windows 11");
-        Assert.assertEquals(capabilities.getCapability("name"), "Checkout suite");
+        Assert.assertNull(capabilities.getCapability("name"));
         Assert.assertEquals(capabilities.getCapability("se:name"), "Checkout suite");
         Assert.assertEquals(capabilities.getCapability("acceptInsecureCerts"), Boolean.TRUE);
 
@@ -62,6 +76,7 @@ public class DriverOptionsFactoryTest {
     @Test
     public void shouldApplySauceLabsCapabilitiesFromTypedConfig() {
         System.setProperty("browser", "chrome");
+        System.setProperty("execution.mode", "cloud");
         System.setProperty("remote.provider", "saucelabs");
         System.setProperty("remote.build.name", "Build 24");
         System.setProperty("remote.session.name", "Inventory suite");
@@ -70,7 +85,7 @@ public class DriverOptionsFactoryTest {
 
         MutableCapabilities capabilities = DriverOptionsFactory.getOptions(ExecutionConfig.current());
 
-        Assert.assertEquals(capabilities.getCapability("name"), "Inventory suite");
+        Assert.assertNull(capabilities.getCapability("name"));
         Assert.assertEquals(capabilities.getCapability("se:name"), "Inventory suite");
         Assert.assertEquals(capabilities.getCapability("webSocketUrl"), Boolean.TRUE);
 
@@ -82,6 +97,7 @@ public class DriverOptionsFactoryTest {
 
     private void clearManagedProperties() {
         System.clearProperty("browser");
+        System.clearProperty("execution.mode");
         System.clearProperty("remote.provider");
         System.clearProperty("remote.os");
         System.clearProperty("remote.os.version");
