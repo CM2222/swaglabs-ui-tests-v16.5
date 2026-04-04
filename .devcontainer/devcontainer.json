@@ -1,0 +1,22 @@
+{
+  "name": "swaglabs-ui-tests (tooling + Maven/Grid)",
+  "image": "mcr.microsoft.com/devcontainers/java:1-17-bullseye",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "containerEnv": {
+    "SWAGLABS_DEVCONTAINER_MODE": "tooling-grid"
+  },
+  "postCreateCommand": "chmod +x mvnw scripts/*.sh && ./scripts/validate-repo.sh --ci || true && printf '\n[devcontainer] This container is intended for editing, wrapper commands, repo validation, and Docker/Grid-based execution. For direct host-browser runs, use the macOS/Windows onboarding docs.\n'",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "vscjava.vscode-maven"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  }
+}

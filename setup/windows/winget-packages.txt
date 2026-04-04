@@ -1,0 +1,6 @@
+Microsoft.OpenJDK.17
+Git.Git
+Google.Chrome
+Mozilla.Firefox
+Microsoft.Edge
+Docker.DockerDesktop

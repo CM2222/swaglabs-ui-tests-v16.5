@@ -1,0 +1,110 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Validate repo surface",
+      "type": "shell",
+      "command": "./scripts/validate-repo.sh",
+      "windows": {
+        "command": ".\\scripts\\validate-repo.ps1"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run smoke tests (headless)",
+      "type": "shell",
+      "command": "./mvnw clean verify -Psmoke -Dheadless=true",
+      "windows": {
+        "command": ".\\mvnw.cmd clean verify -Psmoke -Dheadless=true"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run full suite (headless)",
+      "type": "shell",
+      "command": "./mvnw clean verify -Dheadless=true",
+      "windows": {
+        "command": ".\\mvnw.cmd clean verify -Dheadless=true"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run smoke tests with Chromium path",
+      "type": "shell",
+      "command": "./mvnw clean verify -Psmoke -Dheadless=true -Dbrowser.binary.path=/usr/bin/chromium",
+      "windows": {
+        "command": ".\\mvnw.cmd clean verify -Psmoke -Dheadless=true -Dbrowser.binary.path=\"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\""
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Grid smoke (defaults)",
+      "type": "shell",
+      "command": "./scripts/run-grid.sh -Psmoke",
+      "windows": {
+        "command": ".\\scripts\\run-grid.ps1 -Psmoke"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run BrowserStack smoke (requires env vars)",
+      "type": "shell",
+      "command": "./mvnw clean verify -Pcloud -Psmoke -Dremote.provider=browserstack -Dbrowser=chrome -Dbrowser.version=latest -Dplatform.name='Windows 11' -Dremote.os=Windows -Dremote.os.version=11 -Dremote.build.name=vscode-smoke -Dremote.session.name=vscode-browserstack-smoke",
+      "windows": {
+        "command": ".\\mvnw.cmd clean verify -Pcloud -Psmoke -Dremote.provider=browserstack -Dbrowser=chrome -Dbrowser.version=latest -Dplatform.name=\"Windows 11\" -Dremote.os=Windows -Dremote.os.version=11 -Dremote.build.name=vscode-smoke -Dremote.session.name=vscode-browserstack-smoke"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Sauce Labs smoke (requires env vars)",
+      "type": "shell",
+      "command": "./mvnw clean verify -Pcloud -Psmoke -Dremote.provider=saucelabs -Dbrowser=chrome -Dbrowser.version=latest -Dplatform.name='Windows 11' -Dremote.build.name=vscode-smoke -Dremote.session.name=vscode-sauce-smoke",
+      "windows": {
+        "command": ".\\mvnw.cmd clean verify -Pcloud -Psmoke -Dremote.provider=saucelabs -Dbrowser=chrome -Dbrowser.version=latest -Dplatform.name=\"Windows 11\" -Dremote.build.name=vscode-smoke -Dremote.session.name=vscode-sauce-smoke"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Safari smoke (macOS only)",
+      "type": "shell",
+      "command": "./mvnw clean verify -Psmoke -Dbrowser=safari -Dheadless=false",
+      "windows": {
+        "command": "powershell -NoProfile -Command \"Write-Error 'Safari execution is macOS only.'; exit 1\""
+      },
+      "linux": {
+        "command": "bash -lc 'echo \"[ERROR] Safari execution is macOS only.\"; exit 1'"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}
